@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - SoulSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/games.css">
+</head>
+<body class="theme-calm-ocean">
+    <canvas id="cosmic-bg"></canvas>
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="app-layout">
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <i class="ph ph-wind"></i>
+                <span>SoulSpace</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="mood.html" class="nav-item">
+                    <i class="ph ph-smiley"></i> Mood Tracking
+                </a>
+                <a href="journal.html" class="nav-item">
+                    <i class="ph ph-book-open"></i> AI Journal
+                </a>
+                <a href="focus.html" class="nav-item">
+                    <i class="ph ph-timer"></i> Focus Mode
+                </a>
+                <a href="habits.html" class="nav-item">
+                    <i class="ph ph-check-square"></i> Habits
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="ph ph-chart-line-up"></i> Analytics
+                </a>
+                <a href="community.html" class="nav-item">
+                    <i class="ph ph-users"></i> Community
+                </a>
+                <a href="games.html" class="nav-item active">
+                    <i class="ph ph-game-controller"></i> Games
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="ph ph-gear"></i> Settings
+                </a>
+                <a href="#" id="logout-btn" class="nav-item">
+                    <i class="ph ph-sign-out"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="menu-toggle" class="icon-btn" style="display: none;">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <h2 style="margin: 0;">Mindful Games</h2>
+                </div>
+                <div class="user-profile">
+                    <span id="user-name" style="font-weight: 500;">Hello, User</span>
+                    <div id="user-avatar" class="avatar">U</div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="col-span-12">
+                    <p class="text-secondary" style="font-size: 1.1rem; margin-bottom: 2rem;">Take a break from productivity. Immerse yourself in these stress-free, calming experiences designed to relax your mind.</p>
+                    
+                    <div class="games-grid">
+                        <!-- Gratitude Garden Card -->
+                        <div class="card glass game-card">
+                            <div class="game-preview garden-preview">
+                                <i class="ph ph-flower-lotus" style="font-size: 4rem; color: white;"></i>
+                            </div>
+                            <div class="game-info">
+                                <h3>Floating Planet Garden 🌻</h3>
+                                <p>Plant seeds of gratitude and watch your personal cosmic garden bloom on a floating planet.</p>
+                                <button class="btn btn-primary" onclick="openGame('garden')">Play Game</button>
+                            </div>
+                        </div>
+
+                        <!-- Calm Forest Walk Card -->
+                        <div class="card glass game-card">
+                            <div class="game-preview forest-preview">
+                                <i class="ph ph-tree-evergreen" style="font-size: 4rem; color: white;"></i>
+                            </div>
+                            <div class="game-info">
+                                <h3>Cosmic Moon Forest 🌲</h3>
+                                <p>Take a slow, side-scrolling walk through a peaceful moon forest. Find breathing prompts in the stars.</p>
+                                <button class="btn btn-primary" onclick="openGame('forest')">Play Game</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Game Overlays -->
+    <div id="game-overlay-container" class="game-overlay-container">
+        <button id="game-close-btn" class="icon-btn game-close-btn" aria-label="Close Game">
+            <i class="ph ph-x"></i>
+        </button>
+
+        <div id="game-garden" class="game-view">
+            <!-- Rendered by gratitude-garden.js -->
+        </div>
+
+        <div id="game-forest" class="game-view">
+            <!-- Rendered by calm-forest.js -->
+        </div>
+    </div>
+
+    <!-- Audio Elements (Dummy files for now, errors handled in JS) -->
+    <audio id="audio-garden" loop src="../assets/ambient-garden.mp3"></audio>
+    <audio id="audio-forest" loop src="../assets/ambient-forest.mp3"></audio>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/universe.js"></script>
+    <script src="../js/games.js"></script>
+    <script src="../js/gratitude-garden.js"></script>
+    <script src="../js/calm-forest.js"></script>
+</body>
+</html>

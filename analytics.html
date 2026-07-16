@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - SoulSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .chart-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 250px;
+            padding-top: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 1rem;
+        }
+        
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            width: 40px;
+            gap: 0.5rem;
+        }
+
+        .bar {
+            width: 100%;
+            background: var(--primary);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            transition: height 1s ease-out;
+            opacity: 0.8;
+        }
+        
+        .bar:hover {
+            opacity: 1;
+            transform: scaleY(1.02);
+            transform-origin: bottom;
+        }
+
+        .bar-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .bar-val {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body class="theme-calm-ocean">
+    <canvas id="cosmic-bg"></canvas>
+    <div class="app-layout">
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <i class="ph ph-wind"></i>
+                <span>SoulSpace</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="mood.html" class="nav-item">
+                    <i class="ph ph-smiley"></i> Mood Tracking
+                </a>
+                <a href="journal.html" class="nav-item">
+                    <i class="ph ph-book-open"></i> AI Journal
+                </a>
+                <a href="focus.html" class="nav-item">
+                    <i class="ph ph-timer"></i> Focus Mode
+                </a>
+                <a href="habits.html" class="nav-item">
+                    <i class="ph ph-check-square"></i> Habits
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <i class="ph ph-chart-line-up"></i> Analytics
+                </a>
+                <a href="community.html" class="nav-item">
+                    <i class="ph ph-users"></i> Community
+                </a>
+                <a href="games.html" class="nav-item">
+                    <i class="ph ph-game-controller"></i> Games
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="ph ph-gear"></i> Settings
+                </a>
+                <a href="#" id="logout-btn" class="nav-item">
+                    <i class="ph ph-sign-out"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="menu-toggle" class="icon-btn" style="display: none;">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <h2 style="margin: 0;">Cosmic Analytics</h2>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="col-span-12 card glass">
+                    <h3>Mood vs Productivity Trend</h3>
+                    <div class="chart-container" id="trend-chart">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+                
+                <div class="col-span-6 card glass">
+                    <h3>Wellness Score Breakdown</h3>
+                    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Sleep Quality</span>
+                                <strong>85%</strong>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-fill" style="width: 85%;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Physical Activity</span>
+                                <strong>60%</strong>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-fill" style="width: 60%; background: var(--warning);"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Mindfulness</span>
+                                <strong>92%</strong>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-fill" style="width: 92%; background: var(--success);"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-span-6 card glass" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                    <i class="ph ph-file-pdf" style="font-size: 4rem; color: var(--danger); margin-bottom: 1rem;"></i>
+                    <h3>Weekly Report Ready</h3>
+                    <p>Your comprehensive mental wellness report for this week is ready to be viewed.</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" onclick="window.location.href='reports.html'">View Full Report</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/universe.js"></script>
+    <script src="../js/analytics.js"></script>
+</body>
+</html>

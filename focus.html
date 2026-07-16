@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Mode - SoulSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .timer-display {
+            font-size: 6rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+        }
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .timer-modes {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .mode-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .breathing-circle-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+        
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent), var(--primary));
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.5rem;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+            transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+        }
+        
+        .breathing-circle.inhale {
+            transform: scale(1.5);
+            box-shadow: 0 0 80px rgba(99, 102, 241, 0.8);
+        }
+    </style>
+</head>
+<body class="theme-calm-ocean">
+    <canvas id="cosmic-bg"></canvas>
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="app-layout">
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <i class="ph ph-wind"></i>
+                <span>SoulSpace</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="mood.html" class="nav-item">
+                    <i class="ph ph-smiley"></i> Mood Tracking
+                </a>
+                <a href="journal.html" class="nav-item">
+                    <i class="ph ph-book-open"></i> AI Journal
+                </a>
+                <a href="focus.html" class="nav-item active">
+                    <i class="ph ph-timer"></i> Focus Mode
+                </a>
+                <a href="habits.html" class="nav-item">
+                    <i class="ph ph-check-square"></i> Habits
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="ph ph-chart-line-up"></i> Analytics
+                </a>
+                <a href="community.html" class="nav-item">
+                    <i class="ph ph-users"></i> Community
+                </a>
+                <a href="games.html" class="nav-item">
+                    <i class="ph ph-game-controller"></i> Games
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="ph ph-gear"></i> Settings
+                </a>
+                <a href="#" id="logout-btn" class="nav-item">
+                    <i class="ph ph-sign-out"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="menu-toggle" class="icon-btn" style="display: none;">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <h2 style="margin: 0;">Deep Space Missions</h2>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="col-span-6 card glass">
+                    <h3 class="text-center">Focus Orbit</h3>
+                    
+                    <div class="timer-modes">
+                        <button class="mode-btn active" data-time="25">Pomodoro</button>
+                        <button class="mode-btn" data-time="5">Short Break</button>
+                        <button class="mode-btn" data-time="15">Long Break</button>
+                    </div>
+                    
+                    <div class="timer-display" id="timer-display">25:00</div>
+                    
+                    <div class="timer-controls">
+                        <button id="timer-start" class="btn btn-primary btn-large">Start</button>
+                        <button id="timer-pause" class="btn btn-secondary btn-large">Pause</button>
+                        <button id="timer-reset" class="btn btn-secondary btn-large">
+                            <i class="ph ph-arrow-counter-clockwise"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-span-6 card glass">
+                    <h3 class="text-center">Deep Space Breathing</h3>
+                    <p class="text-center text-secondary">Box Breathing Technique</p>
+                    
+                    <div class="breathing-circle-wrapper">
+                        <div class="breathing-circle" id="breathing-circle">Ready</div>
+                    </div>
+                    
+                    <div class="timer-controls" style="margin-top: 1rem;">
+                        <button id="breath-start" class="btn btn-primary">Start Breathing</button>
+                        <button id="breath-stop" class="btn btn-secondary">Stop</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/universe.js"></script>
+    <script src="../js/timer.js"></script>
+</body>
+</html>

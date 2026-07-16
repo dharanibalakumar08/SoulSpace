@@ -1,0 +1,45 @@
+/* Responsive Adjustments */
+
+@media (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links a {
+        display: none; /* In a real app, you'd make a hamburger menu */
+    }
+    
+    .nav-links .btn {
+        display: none; /* Hide for extreme simplicity on mobile unless expanded */
+    }
+
+    /* We will just show the theme toggle and maybe a "Menu" button on mobile for now */
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}

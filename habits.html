@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habits - SoulSpace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .habit-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+            transition: all var(--transition-fast);
+        }
+        
+        body.theme-dark-zen .habit-card {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .habit-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .habit-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .habit-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .streak-badge {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+    </style>
+</head>
+<body class="theme-calm-ocean">
+    <canvas id="cosmic-bg"></canvas>
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="app-layout">
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <i class="ph ph-wind"></i>
+                <span>SoulSpace</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="mood.html" class="nav-item">
+                    <i class="ph ph-smiley"></i> Mood Tracking
+                </a>
+                <a href="journal.html" class="nav-item">
+                    <i class="ph ph-book-open"></i> AI Journal
+                </a>
+                <a href="focus.html" class="nav-item">
+                    <i class="ph ph-timer"></i> Focus Mode
+                </a>
+                <a href="habits.html" class="nav-item active">
+                    <i class="ph ph-check-square"></i> Habits
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="ph ph-chart-line-up"></i> Analytics
+                </a>
+                <a href="community.html" class="nav-item">
+                    <i class="ph ph-users"></i> Community
+                </a>
+                <a href="games.html" class="nav-item">
+                    <i class="ph ph-game-controller"></i> Games
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="ph ph-gear"></i> Settings
+                </a>
+                <a href="#" id="logout-btn" class="nav-item">
+                    <i class="ph ph-sign-out"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="menu-toggle" class="icon-btn" style="display: none;">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <h2 style="margin: 0;">Planetary Habits</h2>
+                </div>
+                <button id="add-habit-btn" class="btn btn-primary"><i class="ph ph-plus"></i> New Habit</button>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="col-span-12 card glass">
+                    <h3>Your Orbiting Habits</h3>
+                    <p>Track your daily cosmic routines. Click the checkmark when complete to fuel your planet.</p>
+                    
+                    <div id="habits-container" style="margin-top: 2rem;">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Simple Add Habit Modal -->
+    <div id="habit-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+        <div class="card glass" style="width: 400px;">
+            <h3>Add New Habit</h3>
+            <div class="form-group">
+                <label>Habit Name</label>
+                <input type="text" id="new-habit-name" class="form-control" placeholder="e.g., Drink 2L Water">
+            </div>
+            <div class="form-group">
+                <label>Icon</label>
+                <select id="new-habit-icon" class="form-control">
+                    <option value="ph-drop">Water (Drop)</option>
+                    <option value="ph-book">Reading (Book)</option>
+                    <option value="ph-barbell">Exercise (Barbell)</option>
+                    <option value="ph-moon">Sleep (Moon)</option>
+                    <option value="ph-flower-lotus">Meditation (Lotus)</option>
+                </select>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                <button class="btn btn-secondary" onclick="document.getElementById('habit-modal').style.display='none'">Cancel</button>
+                <button id="save-habit-btn" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/universe.js"></script>
+    <script src="../js/habits.js"></script>
+</body>
+</html>

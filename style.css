@@ -1,0 +1,557 @@
+:root {
+    /* Base Colors - Unified Cosmic Meditation Sanctuary */
+    --bg-base: #03001e; /* Absolute deep space midnight violet */
+    --bg-card: rgba(12, 10, 36, 0.45); /* Highly translucent deep space glass */
+    --bg-card-hover: rgba(23, 20, 58, 0.6);
+    --text-primary: #f1f5f9; /* Moonlight white */
+    --text-secondary: #94a3b8; /* Faded star silver */
+    
+    --primary: #8b5cf6; /* Nebula Purple */
+    --primary-hover: #a78bfa;
+    --secondary: rgba(139, 92, 246, 0.15); /* Soft lavender glow */
+    --secondary-hover: rgba(139, 92, 246, 0.25);
+    
+    --accent: #ec4899; /* Cosmic Rose Pink */
+    --success: #06b6d4; /* Aurora Teal/Cyan */
+    --danger: #f43f5e; /* Red Nebula */
+    --warning: #fbbf24; /* Starlight gold */
+
+    /* Zen Holographic Glassmorphism */
+    --glass-border: rgba(139, 92, 246, 0.25);
+    --glass-shadow: 0 0 30px rgba(139, 92, 246, 0.12);
+    --backdrop-blur: 15px;
+
+    /* Geometry */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 28px; /* Slightly softer curves for a peaceful vibe */
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 0.25s ease;
+    --transition-smooth: 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slower, gentler transitions for a zen feel */
+}
+
+/* Cosmic Canvas Background */
+#cosmic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -10;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 0%, var(--bg-base) 100%);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    transition: background-color var(--transition-smooth), color var(--transition-smooth);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+.text-center { text-align: center; }
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+.card {
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: transform var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    background-color: var(--bg-card-hover);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: var(--secondary);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 5rem; /* Offset for navbar */
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 2rem;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary);
+    top: -100px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent);
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 50px) scale(1.1); }
+}
+
+/* Icons */
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(var(--primary), 0.1); /* fallback */
+    background: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--primary);
+    margin: 0 auto 1.5rem;
+}
+
+/* Sections */
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.features {
+    padding: 6rem 0;
+}
+
+/* Footer */
+.footer {
+    padding: 2rem 0;
+    margin-top: auto;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* Animations */
+.fade-up-1 { animation: fadeUp 1s both 0.2s; }
+.fade-up-2 { animation: fadeUp 1s both 0.4s; }
+.fade-up-3 { animation: fadeUp 1s both 0.6s; }
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Toast System */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.toast {
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    transform: translateX(120%);
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-weight: 500;
+}
+
+.toast.show {
+    transform: translateX(0);
+}
+
+.toast.success { background-color: var(--success); color: white; }
+.toast.info { background-color: var(--primary); color: white; }
+
+/* Tutorial Modal Styles */
+.tutorial-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-smooth);
+}
+
+.tutorial-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.tutorial-overlay.fade-out {
+    opacity: 0;
+}
+
+.tutorial-modal {
+    width: 90%;
+    max-width: 500px;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: all var(--transition-smooth);
+}
+
+.tutorial-overlay.show .tutorial-modal {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* =========================================
+   Meditation Redesigned Inputs & Form Fields
+   ========================================= */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    border-radius: var(--radius-full); /* Pill/capsule shape */
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    background: rgba(12, 10, 36, 0.5);
+    backdrop-filter: blur(var(--backdrop-blur));
+    -webkit-backdrop-filter: blur(var(--backdrop-blur));
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth), background-color var(--transition-smooth);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    font-family: inherit;
+}
+
+textarea {
+    border-radius: var(--radius-md) !important; /* Rounded corners for textareas instead of full pill */
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Breathing animation for form controls */
+.form-control:hover,
+input[type="text"]:hover,
+textarea:hover,
+select:hover {
+    border-color: rgba(139, 92, 246, 0.5);
+    background: rgba(12, 10, 36, 0.65);
+}
+
+.form-control:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--success); /* Aurora cyan glow */
+    background: rgba(12, 10, 36, 0.85);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.45), inset 0 1px 2px rgba(0,0,0,0.5);
+    animation: breathingGlow 3s infinite alternate ease-in-out;
+}
+
+/* Smooth placeholder */
+::placeholder {
+    color: rgba(148, 163, 184, 0.4);
+    letter-spacing: 0.05em;
+    font-weight: 300;
+}
+
+@keyframes breathingGlow {
+    0% {
+        box-shadow: 0 0 8px rgba(6, 182, 212, 0.25), inset 0 1px 2px rgba(0,0,0,0.5);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(6, 182, 212, 0.55), inset 0 1px 2px rgba(0,0,0,0.5);
+    }
+}
+
+/* Weightless & Meditative Button Upgrades */
+.btn {
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.15);
+    transition: all var(--transition-smooth) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.6);
+    transform: scale(1.03) translateY(-1px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   Cosmic Ambient Sound Orb UI
+   ========================================= */
+.sound-orb {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.25);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 99999;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: breathingSoundOrb 4s infinite alternate ease-in-out;
+}
+
+.sound-orb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
+    border-color: rgba(6, 182, 212, 0.6);
+    background: rgba(12, 10, 36, 0.7);
+}
+
+.sound-orb.active {
+    background: rgba(6, 182, 212, 0.3);
+    border-color: rgba(6, 182, 212, 0.6);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+    animation: breathingSoundOrbActive 2s infinite alternate ease-in-out;
+}
+
+@keyframes breathingSoundOrb {
+    0% { box-shadow: 0 0 10px rgba(139, 92, 246, 0.2); }
+    100% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.5); }
+}
+
+@keyframes breathingSoundOrbActive {
+    0% { box-shadow: 0 0 12px rgba(6, 182, 212, 0.3); }
+    100% { box-shadow: 0 0 28px rgba(6, 182, 212, 0.7); }
+}
+
+/* API Integration Loading Spinner */
+.loading-spinner {
+    display: inline-block;
+    animation: rotateSpinner 1s linear infinite;
+    margin-right: 0.5rem;
+}
+
+@keyframes rotateSpinner {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
